@@ -1,0 +1,327 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ashna C Babu - Profile</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .profile-container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            max-width: 750px;
+            width: 100%;
+            padding: 50px 45px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .profile-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px auto;
+            font-size: 48px;
+            color: white;
+            font-weight: 700;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            border: 4px solid rgba(255, 255, 255, 0.2);
+        }
+
+        h1 {
+            color: #ffffff;
+            font-size: 2.2em;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .tagline {
+            color: #a78bfa;
+            font-size: 1em;
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .divider {
+            height: 2px;
+            background: linear-gradient(to right, transparent, #667eea, #764ba2, transparent);
+            margin: 30px 0;
+            border: none;
+        }
+
+        .info-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .info-list li {
+            color: #d1d5db;
+            font-size: 1.05em;
+            line-height: 1.7;
+            padding: 16px 20px;
+            margin-bottom: 14px;
+            background: rgba(255, 255, 255, 0.04);
+            border-left: 4px solid #667eea;
+            border-radius: 0 12px 12px 0;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .info-list li:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-left-color: #a78bfa;
+            transform: translateX(6px);
+        }
+
+        .info-list li::before {
+            content: '✦';
+            color: #667eea;
+            margin-right: 12px;
+            font-size: 0.9em;
+        }
+
+        .info-list li:hover::before {
+            color: #a78bfa;
+        }
+
+        .highlight {
+            color: #a78bfa;
+            font-weight: 600;
+        }
+
+        .skills-tags {
+            display: inline;
+        }
+
+        .skill-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.3), rgba(118, 75, 162, 0.3));
+            color: #c4b5fd;
+            padding: 3px 12px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+            border: 1px solid rgba(167, 139, 250, 0.3);
+            margin: 2px 2px;
+        }
+
+        .contact-section {
+            margin-top: 35px;
+            background: rgba(102, 126, 234, 0.08);
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .contact-section h2 {
+            color: #ffffff;
+            font-size: 1.4em;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .contact-items {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #d1d5db;
+            font-size: 1em;
+            padding: 12px 24px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .contact-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .contact-icon {
+            font-size: 1.4em;
+        }
+
+        .contact-label {
+            font-size: 0.75em;
+            color: #9ca3af;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: block;
+        }
+
+        .contact-value {
+            color: #a78bfa;
+            font-weight: 600;
+        }
+
+        .status-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 6px 18px;
+            border-radius: 25px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-top: 20px;
+            letter-spacing: 0.5px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4);
+            }
+            50% {
+                box-shadow: 0 0 0 10px rgba(16, 185, 129, 0);
+            }
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #6b7280;
+            font-size: 0.85em;
+        }
+
+        @media (max-width: 600px) {
+            .profile-container {
+                padding: 30px 25px;
+            }
+
+            h1 {
+                font-size: 1.6em;
+            }
+
+            .contact-items {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .info-list li {
+                font-size: 0.95em;
+                padding: 14px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="profile-container">
+
+        <!-- Header Section -->
+        <div class="profile-header">
+            <div class="avatar">A</div>
+            <h1>Ashna C Babu</h1>
+            <p class="tagline">Profile</p>
+        </div>
+
+        <hr class="divider">
+
+        <!-- Information List -->
+        <ul class="info-list">
+            <li>
+                A <span class="highlight">BCA 3rd year</span> student with skills in
+                <span class="skills-tags">
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">Excel</span>
+                    <span class="skill-tag">SQL</span>
+                </span>
+            </li>
+
+            <li>
+                Did online courses from <span class="highlight">IIT Bombay</span> and currently an intern at <span class="highlight">IIT Palakkad</span>.
+            </li>
+
+            <li>
+                Have a decent number of followers on <span class="highlight">LinkedIn</span>.
+            </li>
+
+            <li>
+                Looking for <span class="highlight">Data Analyst</span> and <span class="highlight">Programmer</span> roles.
+                <br>
+                <span class="status-badge">🟢 Open to Opportunities</span>
+            </li>
+        </ul>
+
+        <!-- Contact Section -->
+        <div class="contact-section">
+            <h2>📬 Contact Me</h2>
+            <div class="contact-items">
+                <a href="tel:123984" class="contact-item">
+                    <span class="contact-icon">📞</span>
+                    <div>
+                        <span class="contact-label">Phone</span>
+                        <span class="contact-value">123984</span>
+                    </div>
+                </a>
+                <a href="https://www.linkedin.com/in/ashna-c-babu" target="_blank" class="contact-item">
+                    <span class="contact-icon">💼</span>
+                    <div>
+                        <span class="contact-label">LinkedIn</span>
+                        <span class="contact-value">Ashna C Babu</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>&copy; 2025 Ashna C Babu. All rights reserved.</p>
+        </div>
+
+    </div>
+
+</body>
+</html>
+```
